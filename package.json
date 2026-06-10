@@ -1,0 +1,32 @@
+{
+  "name": "luckin-mcp-proxy",
+  "version": "0.1.0",
+  "description": "瑞幸咖啡 MCP 本地代理：一句话点单、复购、记忆常用门店与口味",
+  "type": "module",
+  "bin": {
+    "luckin-mcp-proxy": "dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "tsc && chmod +x dist/index.js",
+    "prepublishOnly": "npm run build",
+    "test": "vitest run",
+    "smoke": "tsx scripts/smoke.ts"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "^25.9.2",
+    "tsx": "^4.22.4",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.8"
+  }
+}
