@@ -12,21 +12,19 @@
 在瑞幸 App / 官方渠道开通 MCP 服务获取 Bearer token（一段以 LUCKIN_MCP_AI 结尾的长字符串）。
 ⚠️ token 等同于你的点单权限，**不要提交到 git、不要分享给他人**。
 
-## 安装（git clone 方式）
+## 安装
 
 需要 Node.js >= 20。
 
-```bash
-git clone https://github.com/<你的用户名>/luckin-mcp-proxy.git
-cd luckin-mcp-proxy
-npm install && npm run build
-```
+### 方式一：一行命令（推荐）
 
-接入 Claude Code：
+无需 clone、无需构建，npx 直接从 GitHub 安装：
 
 ```bash
-claude mcp add my-coffee -e LUCKIN_MCP_TOKEN=<你的token> -- node /绝对路径/luckin-mcp-proxy/dist/index.js
+claude mcp add my-coffee -e LUCKIN_MCP_TOKEN=<你的token> -- npx -y github:wyhAcc/luckin-mcp-proxy
 ```
+
+首次启动会自动下载并构建（约半分钟），之后走本地缓存秒启。
 
 其他 MCP 客户端（JSON 配置）：
 
@@ -34,12 +32,21 @@ claude mcp add my-coffee -e LUCKIN_MCP_TOKEN=<你的token> -- node /绝对路径
 {
   "mcpServers": {
     "my-coffee": {
-      "command": "node",
-      "args": ["/绝对路径/luckin-mcp-proxy/dist/index.js"],
+      "command": "npx",
+      "args": ["-y", "github:wyhAcc/luckin-mcp-proxy"],
       "env": { "LUCKIN_MCP_TOKEN": "<你的token>" }
     }
   }
 }
+```
+
+### 方式二：本地 clone（需要改代码时用）
+
+```bash
+git clone https://github.com/wyhAcc/luckin-mcp-proxy.git
+cd luckin-mcp-proxy
+npm install   # 会自动构建 dist/
+claude mcp add my-coffee -e LUCKIN_MCP_TOKEN=<你的token> -- node "$PWD/dist/index.js"
 ```
 
 ## 工具列表

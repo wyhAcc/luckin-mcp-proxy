@@ -14,7 +14,7 @@
   },
   "scripts": {
     "build": "tsc && chmod +x dist/index.js",
-    "prepublishOnly": "npm run build",
+    "prepare": "npm run build",
     "test": "vitest run",
     "smoke": "tsx scripts/smoke.ts"
   },
